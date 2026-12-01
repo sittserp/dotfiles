@@ -26,3 +26,12 @@ alias killpuma="lsof -i :3000 -t | xargs kill -9"
 
 # --- local overrides (untracked: tokens, work-only settings) ---------------
 [ -s "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+# --- pullall ---
+pullall() {
+  for dir in */.git(/N); do
+    echo "\n\e[1;34m==> ${dir:h}\e[0m"
+    git -C "${dir:h}" pull
+  done
+}
+
